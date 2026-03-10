@@ -21,6 +21,8 @@
 
 ## Features 🔐
 - **Cross-Platform**: Single codebase running on **Android**, **iOS** and **Web**.
+- Added login widget with static fields and static page.
+- Implemented assets in pubspec yaml file.
 
 ## Installation and Setup 🛠
 
