@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Login App',
       theme: ThemeData(useMaterial3: true),
-      home: const LoginScreen(), 
+      home: LoginScreen(), 
     );
   }
 }
