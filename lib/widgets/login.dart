@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
+  LoginScreen({super.key});
+
+  final TextEditingController _userController = TextEditingController();
+  final TextEditingController _passController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -13,20 +16,11 @@ class LoginScreen extends StatelessWidget {
           child: Column(
             children: [
               const SizedBox(height: 80),
-
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Image.asset(
-                    'assets/logo.png',
-                    height: 50,
-                    errorBuilder: (context, error, stackTrace) => const Icon(
-                      Icons.flutter_dash,
-                      size: 50,
-                      color: Colors.blue,
-                    ),
-                  ),
+                  Image.asset('assets/logo.png', height: 50),
 
                   const SizedBox(width: 20),
                   const Expanded(
@@ -42,22 +36,21 @@ class LoginScreen extends StatelessWidget {
                   ),
                 ],
               ),
-
               const Spacer(flex: 1),
               const Text(
                 "Login App",
                 style: TextStyle(
                   fontSize: 40,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 2.0,
                   color: Color.fromARGB(255, 236, 156, 28),
                   fontFamily: "georgia",
                 ),
               ),
 
               const SizedBox(height: 50),
-              const TextField(
-                decoration: InputDecoration(
+              TextField(
+                controller: _userController,
+                decoration: const InputDecoration(
                   labelText: 'UserName',
                   filled: true,
                   fillColor: Colors.white,
@@ -65,9 +58,11 @@ class LoginScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-              const TextField(
+
+              TextField(
+                controller: _passController,
                 obscureText: true,
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   labelText: 'Password',
                   filled: true,
                   fillColor: Colors.white,
@@ -80,10 +75,26 @@ class LoginScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 55,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    String username = _userController.text;
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                          title: const Text("Success"),
+                          content: Text("Login successful $username."),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context),
+                              child: const Text("OK"),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 242, 116, 21),
-                    elevation: 5,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
