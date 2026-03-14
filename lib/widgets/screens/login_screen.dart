@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'home_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
 
   final TextEditingController _userController = TextEditingController();
-  final TextEditingController _passController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,6 @@ class LoginScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Image.asset('assets/logo.png', height: 50),
-
                   const SizedBox(width: 20),
                   const Expanded(
                     child: Text(
@@ -46,7 +47,6 @@ class LoginScreen extends StatelessWidget {
                   fontFamily: "georgia",
                 ),
               ),
-
               const SizedBox(height: 50),
               TextField(
                 controller: _userController,
@@ -58,9 +58,18 @@ class LoginScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-
               TextField(
-                controller: _passController,
+                controller: _emailController,
+                decoration: const InputDecoration(
+                  labelText: 'Email',
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 20),
+              TextField(
+                controller: _passwordController,
                 obscureText: true,
                 decoration: const InputDecoration(
                   labelText: 'Password',
@@ -69,7 +78,6 @@ class LoginScreen extends StatelessWidget {
                   border: OutlineInputBorder(),
                 ),
               ),
-
               const SizedBox(height: 30),
               SizedBox(
                 width: double.infinity,
@@ -77,6 +85,8 @@ class LoginScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () {
                     String username = _userController.text;
+                    String email = _emailController.text;
+
                     showDialog(
                       context: context,
                       builder: (context) {
@@ -85,9 +95,26 @@ class LoginScreen extends StatelessWidget {
                           content: Text("Login successful $username."),
                           actions: [
                             TextButton(
-                              onPressed: () => Navigator.pop(context),
+                              onPressed: () {
+                                if (username.isNotEmpty && email.isNotEmpty) {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => HomeScreen(
+                                        username: username,
+                                        email: email,
+                                      ),
+                                    ),
+                                  );
+                                } else {
+                                  Navigator.pop(context); 
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text("Please enter both username and email")),
+                                  );
+                                }
+                              },
                               child: const Text("OK"),
-                            ),
+                            ), 
                           ],
                         );
                       },
@@ -109,7 +136,6 @@ class LoginScreen extends StatelessWidget {
                   ),
                 ),
               ),
-
               const Spacer(flex: 2),
             ],
           ),

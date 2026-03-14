@@ -24,6 +24,9 @@
 - Added login widget with static fields and static page.
 - Implemented assets in pubspec yaml file.
 - Implemented dynamic user interaction and successful pop up for success login message.
+- Implemented navigation between login screen and home screen.
+- Implemented botom tab navigation between home and profile screens.
+
 ## Installation and Setup 🛠
 
 1. **Verify Environment**:
