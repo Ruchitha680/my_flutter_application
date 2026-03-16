@@ -14,20 +14,15 @@ class ProfileScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const CircleAvatar(
-              radius: 50,
-              backgroundColor: Colors.orange,
-              child: Icon(Icons.person, size: 60, color: Colors.white),
-            ),
             const SizedBox(height: 30),
             Text(
               "Username: $username",
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold,fontFamily: "georgia"),
             ),
             const SizedBox(height: 10),
             Text(
               "Email: $email",
-              style: const TextStyle(fontSize: 18, color: Colors.grey),
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold,fontFamily: "georgia"),
             ),
           ],
         ),
