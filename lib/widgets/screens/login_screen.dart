@@ -84,40 +84,41 @@ class LoginScreen extends StatelessWidget {
                 height: 55,
                 child: ElevatedButton(
                   onPressed: () {
-                    String username = _userController.text;
-                    String email = _emailController.text;
-
+                    String username = _userController.text.trim();
+                    String email = _emailController.text.trim();
+                    String password = _passwordController.text.trim();
+                    if (username.isEmpty || email.isEmpty || password.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text("All fields are required!"),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                      return;
+                    }
                     showDialog(
                       context: context,
-                      builder: (context) {
-                        return AlertDialog(
-                          title: const Text("Success"),
-                          content: Text("Login successful $username."),
-                          actions: [
-                            TextButton(
-                              onPressed: () {
-                                if (username.isNotEmpty && email.isNotEmpty) {
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => HomeScreen(
-                                        username: username,
-                                        email: email,
-                                      ),
-                                    ),
-                                  );
-                                } else {
-                                  Navigator.pop(context); 
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(content: Text("Please enter both username and email")),
-                                  );
-                                }
-                              },
-                              child: const Text("OK"),
-                            ), 
-                          ],
-                        );
-                      },
+                      builder: (context) => AlertDialog(
+                        title: const Text("Success"),
+                        content: Text("Login successful, $username!"),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => HomeScreen(
+                                    username: username,
+                                    email: email,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: const Text("OK"),
+                          ),
+                        ],
+                      ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
