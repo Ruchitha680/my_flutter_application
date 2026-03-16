@@ -26,6 +26,8 @@
 - Implemented dynamic user interaction and successful pop up for success login message.
 - Implemented navigation between login screen and home screen.
 - Implemented botom tab navigation between home and profile screens.
+- Added CRUD operations with http package to integrate with backend.
+- Implemented screens with available data with get,create,put and delete of users.
 
 ## Installation and Setup 🛠
 
