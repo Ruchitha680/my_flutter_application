@@ -3,6 +3,7 @@ import '../../services/user_service.dart';
 import '../../models/user.dart';
 import 'profile_screen.dart';
 import 'login_screen.dart';
+
 class HomeScreen extends StatefulWidget {
   final String username;
   final String email;
@@ -12,6 +13,7 @@ class HomeScreen extends StatefulWidget {
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
+
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final ApiService api = ApiService();
@@ -76,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 } else {
                   await api.updateUser(user.id!, data);
                 }
-                if (!context.mounted) return;                
+                if (!context.mounted) return;
                 Navigator.pop(context);
                 refresh();
               },
@@ -115,7 +117,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     TextButton(
                       onPressed: () => _showUserForm(user: user),
-                      child: const Text("Edit", style: TextStyle(color: Colors.blue)),
+                      child: const Text(
+                        "Edit",
+                        style: TextStyle(color: Colors.blue),
+                      ),
                     ),
                     TextButton(
                       onPressed: () async {
@@ -123,7 +128,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         if (!context.mounted) return;
                         refresh();
                       },
-                      child: const Text("Delete", style: TextStyle(color: Colors.red)),
+                      child: const Text(
+                        "Delete",
+                        style: TextStyle(color: Colors.red),
+                      ),
                     ),
                   ],
                 ),
@@ -156,7 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
       floatingActionButton: _selectedIndex == 0
           ? FloatingActionButton.extended(
               onPressed: () => _showUserForm(),
-              label: const Text("Add Task"),
+              label: const Text("Add User"),
             )
           : null,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
