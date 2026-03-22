@@ -28,6 +28,9 @@
 - Implemented botom tab navigation between home and profile screens.
 - Added CRUD operations with http package to integrate with backend.
 - Implemented screens with available data with get,create,put and delete of users.
+- Implemented local storage for user login persistence with username and email.
+- Added camera and gallery permissions for ios and android with accessing images.
+- Added logout button to clear the storage.
 
 ## Installation and Setup 🛠
 
