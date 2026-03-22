@@ -1,3 +1,4 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
 
@@ -100,19 +101,21 @@ class LoginScreen extends StatelessWidget {
                       context: context,
                       builder: (context) => AlertDialog(
                         title: const Text("Success"),
-                        content: Text("Login successful, $username!"),
+                        content: Text("Login successful, $username"),
                         actions: [
                           TextButton(
-                            onPressed: () {
+                            onPressed: () async {
+                              final SharedPreferences prefs =
+                                  await SharedPreferences.getInstance();
+                              await prefs.setString('username', username);
+                              await prefs.setString('email', email);
+                              await prefs.setBool('isLoggedIn', true);
+                              if (!context.mounted) return;
                               Navigator.pop(context);
-                              Navigator.push(
+                              Navigator.pushReplacement(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => HomeScreen(
-                                    username: username,
-                                    email: email,
-                                  ),
-                                ),
+                                  builder: (context) => HomeScreen(),),
                               );
                             },
                             child: const Text("OK"),
