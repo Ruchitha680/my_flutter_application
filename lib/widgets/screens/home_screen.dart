@@ -1,44 +1,50 @@
 import 'package:flutter/material.dart';
-import 'profile_screen.dart';
+import 'profile_screen.dart'; 
 
 class HomeScreen extends StatefulWidget {
   final String username;
   final String email;
+  final int initialIndex; 
 
-  const HomeScreen({super.key, required this.username, required this.email});
+  const HomeScreen({
+    super.key, 
+    required this.username, 
+    required this.email, 
+    this.initialIndex = 0, 
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _selectedIndex = 0;
+  late int _selectedIndex; 
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedIndex = widget.initialIndex; 
+  }
 
   @override
   Widget build(BuildContext context) {
     final List<Widget> tabs = [
-      const Center(child: Text("Welcome to Home Screen")),
-      Center(child: Text("User: ${widget.username}, Email: ${widget.email}")),
-      ProfileScreen(username: widget.username, email: widget.email),
+      Center(child: Text("Welcome, ${widget.username}!")), 
+      ProfileScreen(username: widget.username, email: widget.email), 
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(_selectedIndex == 0 ? "Home" : "Profile")),
+      appBar: AppBar(
+        title: Text(_selectedIndex == 0 ? "Home" : "Profile"),
+        backgroundColor: Colors.orange,
+      ),
       body: tabs[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-            backgroundColor: Color.fromARGB(255, 65, 86, 242),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-            backgroundColor: Color.fromARGB(255, 243, 43, 28),
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
     );
