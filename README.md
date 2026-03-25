@@ -25,7 +25,9 @@
 - Implemented assets in pubspec yaml file.
 - Implemented dynamic user interaction and successful pop up for success login message.
 - Implemented navigation between login screen and home screen.
-- Implemented botom tab navigation between home and profile screens.
+- Implemented bottom tab navigation between home and profile screens.
+- Implemented local notifications in android and ios.
+- Implemented scheduled notifications in ios and android for 5 minutes.
 
 ## Installation and Setup 🛠
 
