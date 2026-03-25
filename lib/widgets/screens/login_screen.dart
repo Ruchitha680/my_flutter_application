@@ -1,12 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'home_screen.dart';
+import '../../services/notification_services.dart';
 
-class LoginScreen extends StatelessWidget {
-  LoginScreen({super.key});
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _userController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _requestPermissions();
+  }
+
+  void _requestPermissions() {
+    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+        FlutterLocalNotificationsPlugin();
+    flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestNotificationsPermission();
+    flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >()
+        ?.requestPermissions(alert: true, badge: true, sound: true);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +48,6 @@ class LoginScreen extends StatelessWidget {
               const SizedBox(height: 80),
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Image.asset('assets/logo.png', height: 50),
                   const SizedBox(width: 20),
@@ -84,40 +111,41 @@ class LoginScreen extends StatelessWidget {
                 height: 55,
                 child: ElevatedButton(
                   onPressed: () {
-                    String username = _userController.text;
-                    String email = _emailController.text;
-
+                    String username = _userController.text.trim();
+                    String email = _emailController.text.trim();
+                    if (username.isEmpty || email.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text("All fields are required!"),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                      return;
+                    }
                     showDialog(
                       context: context,
-                      builder: (context) {
-                        return AlertDialog(
-                          title: const Text("Success"),
-                          content: Text("Login successful $username."),
-                          actions: [
-                            TextButton(
-                              onPressed: () {
-                                if (username.isNotEmpty && email.isNotEmpty) {
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => HomeScreen(
-                                        username: username,
-                                        email: email,
-                                      ),
-                                    ),
-                                  );
-                                } else {
-                                  Navigator.pop(context); 
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(content: Text("Please enter both username and email")),
-                                  );
-                                }
-                              },
-                              child: const Text("OK"),
-                            ), 
-                          ],
-                        );
-                      },
+                      builder: (context) => AlertDialog(
+                        title: const Text("Success"),
+                        content: Text("Login successful, $username!"),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              NotificationService.showWelcome(username, email);
+                              Navigator.pop(context);
+                              Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => HomeScreen(
+                                    username: username,
+                                    email: email,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: const Text("OK"),
+                          ),
+                        ],
+                      ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
