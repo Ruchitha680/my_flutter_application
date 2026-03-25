@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../services/notification_services.dart'; 
 
 class ProfileScreen extends StatelessWidget {
   final String username;
@@ -21,13 +22,34 @@ class ProfileScreen extends StatelessWidget {
             ),
             const SizedBox(height: 30),
             Text(
-              "Username: $username",
+              "Username: $username", 
               style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 10),
             Text(
-              "Email: $email",
+              "Email: $email", 
               style: const TextStyle(fontSize: 18, color: Colors.grey),
+            ),
+            const SizedBox(height: 40),
+            ElevatedButton(
+              onPressed: () async {
+                bool success = await NotificationService.scheduleReminder(username, email);
+                if (!context.mounted) return;
+                if (!success) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Reminder already set")),
+                  );
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Reminder scheduled for 5 mins")),
+                  );
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.orange,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text("Remind me in 5 min"),
             ),
           ],
         ),
