@@ -48,30 +48,30 @@ class NotificationService {
   }
 
   static Future<bool> scheduleReminder(String username, String email) async {
-      await _plugin.cancel(1);
-      final pending = await _plugin.pendingNotificationRequests();
-      if (pending.any((number) => number.id == 1)) {
-        return false;
-      }
-      await _plugin.zonedSchedule(
-        1,
-        'Reminder',
-        '5 minutes are up',
-        tz.TZDateTime.now(tz.local).add(const Duration(minutes: 5)),
-        const NotificationDetails(
-          android: AndroidNotificationDetails(
-            'reminder_id',
-            'Reminder',
-            importance: Importance.max,
-            priority: Priority.high,
-            fullScreenIntent: true,
-          ),
+    await _plugin.cancel(1);
+    final pending = await _plugin.pendingNotificationRequests();
+    if (pending.any((number) => number.id == 1)) {
+      return false;
+    }
+    await _plugin.zonedSchedule(
+      1,
+      'Reminder',
+      '5 minutes are up',
+      tz.TZDateTime.now(tz.local).add(const Duration(minutes: 5)),
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'reminder_id',
+          'Reminder',
+          importance: Importance.max,
+          priority: Priority.high,
+          fullScreenIntent: true,
         ),
-        payload: 'profile|$username|$email',
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
-      );
-      return true;
+      ),
+      payload: 'profile|$username|$email',
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
+    );
+    return true;
   }
 }
