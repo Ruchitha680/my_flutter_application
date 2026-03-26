@@ -8,6 +8,8 @@ class NotificationService {
 
   static Future<void> init(Function(String?) onSelect) async {
     tz.initializeTimeZones();
+    tz.setLocalLocation(tz.getLocation('Asia/Kolkata'));
+
     await _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -25,8 +27,11 @@ class NotificationService {
 
     await _plugin.initialize(
       settings,
-      onDidReceiveNotificationResponse: (details) => onSelect(details.payload),
+      onDidReceiveNotificationResponse: (details) {
+        onSelect(details.payload);
+      },
     );
+    await _plugin.cancelAll();
   }
 
   static Future<void> showWelcome(String username, String email) async {
@@ -47,10 +52,10 @@ class NotificationService {
     );
   }
 
-  static Future<bool> scheduleReminder(String username, String email) async {
-    await _plugin.cancel(1);
+  static Future<bool?> scheduleReminder(String username, String email) async {
     final pending = await _plugin.pendingNotificationRequests();
-    if (pending.any((number) => number.id == 1)) {
+    final alreadyScheduled = pending.any((number) => number.id == 1);
+    if (alreadyScheduled) {
       return false;
     }
     await _plugin.zonedSchedule(
@@ -60,15 +65,18 @@ class NotificationService {
       tz.TZDateTime.now(tz.local).add(const Duration(minutes: 5)),
       const NotificationDetails(
         android: AndroidNotificationDetails(
-          'reminder_id',
-          'Reminder',
+          'reminder_channel',
+          'Reminder Channel',
           importance: Importance.max,
           priority: Priority.high,
-          fullScreenIntent: true,
+          playSound: true,
+          enableVibration: true,
         ),
+        iOS: DarwinNotificationDetails(),
       ),
       payload: 'profile|$username|$email',
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      matchDateTimeComponents: null,
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime,
     );
