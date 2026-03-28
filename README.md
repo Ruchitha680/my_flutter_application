@@ -31,6 +31,8 @@
 - Implemented local storage for user login persistence with username and email.
 - Added camera and gallery permissions for ios and android with accessing images.
 - Added logout button to clear the storage.
+- Implemented BloC for managing Login and logout with local storage.
+- Implemented cubit for managing profile.
 
 ## Installation and Setup 🛠
 
