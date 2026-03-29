@@ -60,7 +60,7 @@ flutter run
 ## Clone the Repo 📦
 - To clone the repository, run:
 ```
-git clone https://github.com/ruchitha-725/fitness-app-infra.git
+git clone https://github.com/ruchitha-725/my_flutter_application.git
 ```
 
 ## Contribution 🤝
