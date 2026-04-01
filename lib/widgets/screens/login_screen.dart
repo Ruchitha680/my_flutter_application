@@ -87,10 +87,30 @@ class LoginScreen extends StatelessWidget {
                     String username = _userController.text.trim();
                     String email = _emailController.text.trim();
                     String password = _passwordController.text.trim();
-                    if (username.isEmpty || email.isEmpty || password.isEmpty) {
+                    if (username.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text("All fields are required!"),
+                          content: Text("Username is required"),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                      return;
+                    }
+                    if (!email.contains('@')) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text("Email must contain @ symbol"),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                      return;
+                    }
+                    if (password.length < 6) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            "Password must be at least 6 characters",
+                          ),
                           backgroundColor: Colors.red,
                         ),
                       );
@@ -100,7 +120,7 @@ class LoginScreen extends StatelessWidget {
                       context: context,
                       builder: (context) => AlertDialog(
                         title: const Text("Success"),
-                        content: Text("Login successful, $username!"),
+                        content: Text("Login successful, $username"),
                         actions: [
                           TextButton(
                             onPressed: () {
@@ -132,6 +152,7 @@ class LoginScreen extends StatelessWidget {
                     style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
+                      fontFamily: "georgia",
                       fontSize: 18,
                     ),
                   ),
