@@ -31,6 +31,7 @@
 - Implemented local storage for user login persistence with username and email.
 - Added camera and gallery permissions for ios and android with accessing images.
 - Added logout button to clear the storage.
+- Implemented permission handler with validations and validate login screen through form.
 
 ## Installation and Setup 🛠
 
