@@ -28,6 +28,10 @@
 - Implemented botom tab navigation between home and profile screens.
 - Added CRUD operations with http package to integrate with backend.
 - Implemented screens with available data with get,create,put and delete of users.
+- Implemented error handling and validation for CRUD operations.
+- Added snackbar for confirmations of CRUD Operations.
+- Added loading state for add, edit and delete operations.
+- Implemented TextFormField instead of TextField with onChange functions for better validations.
 
 ## Installation and Setup 🛠
 
