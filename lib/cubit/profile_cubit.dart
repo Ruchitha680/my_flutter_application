@@ -17,10 +17,6 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  void clearProfileData() {
-    emit(ProfileState(username: '', email: '', imagePath: ''));
-  }
-
   Future<void> pickImage(ImageSource source) async {
     final ImagePicker picker = ImagePicker();
     final XFile? image = await picker.pickImage(source: source);
