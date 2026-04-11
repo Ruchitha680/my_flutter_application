@@ -62,7 +62,6 @@ class ProfileScreen extends StatelessWidget {
                 const SizedBox(height: 40),
                 ElevatedButton(
                   onPressed: () {
-                    context.read<ProfileCubit>().clearProfileData();
                     context.read<LoginBloc>().add(StartLogout());
                   },
                   style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
