@@ -13,6 +13,10 @@ class LoginScreen extends StatelessWidget {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
+  bool _isValidEmail(String email) {
+    return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email);
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<LoginBloc, LoginState>(
@@ -92,6 +96,7 @@ class LoginScreen extends StatelessWidget {
                 const SizedBox(height: 20),
                 TextField(
                   controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
                   decoration: const InputDecoration(
                     labelText: 'Email',
                     filled: true,
@@ -119,12 +124,28 @@ class LoginScreen extends StatelessWidget {
                       String username = _userController.text.trim();
                       String email = _emailController.text.trim();
                       String password = _passwordController.text.trim();
-                      if (username.isEmpty ||
-                          email.isEmpty ||
-                          password.isEmpty) {
+                      if (username.isEmpty || email.isEmpty || password.isEmpty) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text("All fields are required!"),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                        return;
+                      }
+                      if (!_isValidEmail(email)) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Enter a valid email address!"),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                        return;
+                      }
+                      if (password.length < 6) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Password must be at least 6 characters!"),
                             backgroundColor: Colors.red,
                           ),
                         );
